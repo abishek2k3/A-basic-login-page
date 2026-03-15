@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="register.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <title>Welcome - Register</title>
+</head>
+<body>
+<div class="topnavbar">
+    <div class="hamburger-menu" id="hamburgerBtn">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+    <div class="logo">
+        <p>TOP ARTICLES<span>.com</span></p>
+    </div>
+</div>
+
+<div class="sidebar" id="sidebarMenu">
+    <div class="close-btn" id="closeSidebar">
+        <i class="fa-solid fa-xmark"></i>
+    </div>
+    <ul class="sidebar-menu">
+        <li><a href="#"><i class="fa-regular fa-address-card"></i> About Us</a></li>
+        <li><a href="#"><i class="fa-regular fa-star"></i> Our Services</a></li>
+        <li><a href="#"><i class="fa-regular fa-envelope"></i> Contact Us</a></li>
+    </ul>
+</div>
+<div class="overlay" id="overlay"></div>
+
+<div class="login-section">
+    <div class="login-bar">
+        <div class="name-top">
+            Create an Account / New User
+        </div>
+        <div class="error-message" id="register-error"></div>
+        <div class="success-message" id="register-success"></div>
+        <div class="details">
+            <label>Full Name</label>
+            <input type="text" id="register-name" placeholder="Enter your full name">
+            
+            <label>Email</label>
+            <input type="email" id="register-email" placeholder="Enter your email">
+            
+            <label>Create Password</label>
+            <input type="password" id="register-password" placeholder="Password (min. 6 characters)">
+            
+            <label>Confirm Password</label>
+            <input type="password" id="register-confirm-password" placeholder="Confirm password">
+            
+            <div class="top-bt">
+                <button class="create-account" onclick="registerWithEmail()">Create account</button>
+            </div>
+        </div>
+        
+        <div class="divider">
+            <span>OR</span>
+        </div>
+        
+<div class="oauth-container">
+    <button class="oauth-btn" onclick="registerWithGoogle()">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google">
+        Continue with Google
+    </button>
+    
+    <button class="oauth-btn" onclick="registerWithFacebook()">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/facebook/facebook-original.svg" alt="Facebook">
+        Continue with Facebook
+    </button>
+</div>
+        
+        <a href="index.html"><p class="end">Already have an account? Login</p></a>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const hamburger = document.getElementById('hamburgerBtn');
+        const sidebar = document.getElementById('sidebarMenu');
+        const closeBtn = document.getElementById('closeSidebar');
+        const overlay = document.getElementById('overlay');
+
+        function openSidebar() {
+            sidebar.classList.add('open');
+            overlay.classList.add('active');
+        }
+
+        function closeSidebar() {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('active');
+        }
+
+        hamburger.addEventListener('click', openSidebar);
+        closeBtn.addEventListener('click', closeSidebar);
+        overlay.addEventListener('click', closeSidebar);
+    });
+</script>
+<script src="register.js"></script>
+</body>
+</html>
